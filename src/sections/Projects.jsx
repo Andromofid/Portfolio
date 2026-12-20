@@ -1,306 +1,271 @@
-import React, { useState } from "react";
-import { projects } from "../data.js";
+import React, { useId, useRef, useState } from "react";
 
-function trackProjectClick(project, clickArea = "project_card") {
-  window.dataLayer = window.dataLayer || [];
+// Place the PNG files in public/images/ (also works under a Vite base path).
+const imageRoot = import.meta.env.BASE_URL + "images/";
 
-  window.dataLayer.push({
-    event: "project_click",
-    project_name: project.name,
-    project_year: project.year,
-    click_area: clickArea,
-  });
+const projects = [
+
+  {
+    id: "Nuvora",
+    title: "NuvoraTravel",
+    year: 2026,
+    image: "NuvoraTravel.png",
+    summary: "Nuvora Travel · Réservation d’excursions et d’activités",
+    details:"Site de réservation d'excursions au départ de Marrakech et de transferts aéroport. Interface d'administration,notifications par e-mail et optimisation SEO. Laravel 12, Tailwind CSS et Alpine.js.",
+    stack: "Laravel 11 · Tailwind CSS · Alpine.js · MySQL",
+  },
+  {
+    id: "jarrabtiha",
+    title: "Jarrabtiha.ma",
+    year: 2026,
+    image: "jarrabtiha.png",
+    summary: "Avis sur les produits cosmétiques au Maroc",
+    details:
+      "Les utilisateurs recherchent un soin, filtrent les avis par note et partagent leur expérience en précisant le délai avant les premiers résultats.",
+    stack: "Laravel 11 · Tailwind CSS · Alpine.js · MySQL",
+  },
+  {
+    id: "bus",
+    title: "Bus Tracker",
+    year: 2025,
+    image: "tracking_bus.png",
+    summary: "Suivi GPS des bus en temps réel",
+    details:
+      "À Marrakech, les voyageurs sélectionnent une ligne pour suivre le bus sur une carte et repérer les arrêts à l’aller et au retour.",
+    stack: "Laravel · React · Pusher · Temps réel",
+  },
+  {
+    id: "kechquad",
+    title: "KechQuad",
+    year: 2026,
+    image: "kechquad.png",
+    summary: "Réservation d’excursions en quad et buggy",
+    details:
+      "Un parcours de réservation pour choisir une sortie en quad ou en buggy et recevoir les informations par e-mail.",
+    stack: "Next.js · Réservation · Email · UI/UX",
+  },
+  {
+    id: "fixiPro",
+    title: "FIXI Pro",
+    year: 2025,
+    image: "fixi-pro.png",
+    summary: "Gestion des rendez-vous et des interventions",
+    details:
+      "Les garages organisent leur planning, confirment les rendez-vous et documentent chaque intervention avec des photos avant et après les travaux.",
+    stack: "Laravel · Blade · Tailwind CSS · MySQL",
+  },
+  {
+    id: "fixiAdmin",
+    title: "FIXI Admin",
+    year: 2025,
+    image: "fixiLogo.svg",
+    summary: "Administration de l’écosystème FIXI",
+    details:
+      "L’équipe FIXI vérifie les garages partenaires, gère leurs offres de services et met à jour les catalogues de véhicules et de pièces.",
+    stack: "Laravel · Blade · Tailwind CSS · Administration",
+  },
+  {
+    id: "glowUp",
+    title: "Glow-UP",
+    year: 2024,
+    image: "glow.png",
+    summary: "Page de vente de soins cosmétiques",
+    details:
+      "Une page dédiée à la présentation de soins cosmétiques, avec de grands visuels produits et un accès direct à l’offre.",
+    stack: "HTML · CSS · Landing Page",
+  },
+];
+
+function Arrow({ straight = false }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      className="shrink-0 transition-colors group-hover:text-primary"
+    >
+      <path d={straight ? "M3 12h18m-7-7 7 7-7 7" : "M5 19 19 5M5 5h14v14"} />
+    </svg>
+  );
 }
 
-export default function Projects() {
+function Screenshot({ file, featured = false }) {
+  return (
+    <div
+      className={`relative overflow-hidden rounded-[9px] bg-[#111113] ${
+        featured
+          ? "aspect-video md:aspect-auto md:h-full md:min-h-[260px] lg:min-h-[min(23.27vw,335px)]"
+          : "aspect-video"
+      }`}
+    >
+      <img
+        src={imageRoot + file}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-top"
+      />
+    </div>
+  );
+}
+
+function Stack({ project }) {
+  return (
+    <p className="mt-3 font-mono text-xs leading-relaxed text-[#aaa] sm:text-sm lg:mt-[18px] xl:text-base">
+      <span className="mr-4 text-primary">{project.year}</span>
+      {project.stack}
+    </p>
+  );
+}
+
+const label =
+  "font-mono text-xs tracking-[0.06em] text-primary sm:text-sm lg:text-[min(1.25vw,18px)]";
+const title =
+  "font-sans text-[clamp(1.45rem,2.25vw,2rem)] font-bold leading-tight tracking-[-0.044em]";
+const body =
+  "text-base leading-[1.55] tracking-[-0.03em] text-[#aaa9ab] lg:text-[min(1.4vw,20px)]";
+const outline =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+
+// Optional links are keyed by project id. Cards without a URL open a local detail view.
+export default function Projects({ links = {} }) {
+  const dialog = useRef(null);
+  const heading = useId();
+  const [selected, setSelected] = useState(null);
+
   return (
     <section
       id="projects"
-      className="relative border-b border-white/5 py-16 md:py-24"
+      aria-label="Projets"
+      lang="fr"
+      className="bg-background font-sans text-content"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/4 h-80 w-80 rounded-full bg-indigo-500/5 blur-[120px]"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4">
-        {/* Section heading */}
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-indigo-400">
-              Projets sélectionnés
+      <div className="mx-auto max-w-wide px-5 pb-16 sm:px-8 lg:px-[4.58%] lg:pb-24 2xl:px-[66px]">
+        <a
+          href={links.fixi || "https://fixi.ma/"}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={"group block " + outline}
+        >
+          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 border-t border-[#383839] py-5 md:flex md:gap-7 lg:gap-9 lg:py-[25px]">
+            <span className={label}>01</span>
+            <h2 className={title}>FIXI.MA</h2>
+            <p className={"col-span-2 col-start-2 row-start-2 flex-1 " + body}>
+              Réservation automobile
             </p>
-
-            <h2 className="mt-4 font-serif text-4xl leading-tight text-zinc-50 md:text-5xl">
-              Des solutions concrètes, pensées pour{" "}
-              <span className="text-indigo-400">de vrais usages.</span>
-            </h2>
-          </div>
-
-          <p className="text-base leading-8 text-zinc-400 lg:max-w-xl lg:justify-self-end">
-            Une sélection de produits en production et de projets personnels
-            mettant en valeur mon travail avec Laravel, React et la création
-            d’interfaces modernes.
-          </p>
-        </div>
-
-        {/* Projects */}
-        <div className="mt-12 space-y-8">
-          {projects.map((project, projectIndex) => (
-            <ProjectCard
-              key={project.name}
-              project={project}
-              projectIndex={projectIndex}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProjectCard({ project, projectIndex }) {
-  const [imageIndex, setImageIndex] = useState(0);
-  const total = project.images?.length ?? 0;
-
-  const showPreviousImage = () => {
-    if (total <= 1) return;
-
-    setImageIndex((current) => (current - 1 + total) % total);
-    trackProjectClick(project, "previous_image");
-  };
-
-  const showNextImage = () => {
-    if (total <= 1) return;
-
-    setImageIndex((current) => (current + 1) % total);
-    trackProjectClick(project, "next_image");
-  };
-
-  const selectImage = (newIndex) => {
-    setImageIndex(newIndex);
-    trackProjectClick(project, "image_indicator");
-  };
-
-  return (
-    <article
-      className={`group grid overflow-hidden rounded-[28px] border border-white/10 bg-zinc-900/60 shadow-xl shadow-black/10 transition duration-300 hover:border-indigo-400/25 hover:bg-zinc-900/80 hover:shadow-2xl hover:shadow-black/20 lg:grid-cols-2 ${
-        projectIndex % 2 !== 0 ? "lg:[&>*:first-child]:order-2" : ""
-      }`}
-    >
-      {/* Project preview */}
-      <div className="relative min-h-[280px] overflow-hidden bg-zinc-900 sm:min-h-[360px] lg:min-h-[440px]">
-        {total > 0 ? (
-          <>
-            <img
-              src={project.images[imageIndex]}
-              alt={`${project.name} — aperçu ${imageIndex + 1}`}
-              className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"
-            />
-
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-zinc-950/5 to-transparent" />
-
-            <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-zinc-950/75 px-3 py-1.5 text-xs font-semibold text-zinc-200 backdrop-blur">
-              {project.year}
+            <span className="col-start-3 row-start-1 text-3xl">
+              <Arrow straight />
             </span>
-
-            {total > 1 && (
-              <>
-                <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 justify-between">
-                  <CarouselButton
-                    direction="previous"
-                    onClick={showPreviousImage}
-                    label={`Image précédente de ${project.name}`}
-                  />
-
-                  <CarouselButton
-                    direction="next"
-                    onClick={showNextImage}
-                    label={`Image suivante de ${project.name}`}
-                  />
-                </div>
-
-                <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-2 rounded-full border border-white/10 bg-zinc-950/65 p-2 backdrop-blur">
-                  {project.images.map((image, index) => (
-                    <button
-                      key={`${image}-${index}`}
-                      type="button"
-                      onClick={() => selectImage(index)}
-                      aria-label={`Afficher l’image ${index + 1}`}
-                      aria-current={imageIndex === index ? "true" : undefined}
-                      className={`h-2 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-indigo-300 ${
-                        imageIndex === index
-                          ? "w-7 bg-indigo-400"
-                          : "w-2 bg-white/40 hover:bg-white/70"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </>
-        ) : (
-          <div className="relative grid h-full min-h-[280px] place-items-center">
-            <div
-              aria-hidden="true"
-              className="absolute h-36 w-36 rounded-full bg-indigo-500/10 blur-3xl"
-            />
-
-            <div className="relative text-center">
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/5 text-indigo-400">
-                <CodeIcon />
-              </div>
-
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                Aperçu bientôt disponible
+          </div>
+          <div className="grid overflow-hidden rounded-[9px] bg-[#111113] md:grid-cols-[1.44fr_1fr] md:items-center md:gap-[3.45%] md:pr-[3.06%]">
+            <Screenshot file="fixi.png" featured />
+            <div className="p-5 sm:p-7 md:px-0 md:py-5">
+              <p className={label}>PROJET PHARE / 2025</p>
+              <h3 className={"mb-2 mt-3 lg:mt-[18px] " + title}>
+                Du garage à l’écran.
+              </h3>
+              <p className={body}>
+                Plateforme de réservation de services automobiles qui relie
+                clients, garages et applications métiers autour d’un même
+                parcours.
               </p>
+              <p className="mt-4 font-mono text-xs text-[#aaa] sm:text-sm xl:text-base">
+                React　/　Laravel　/　SEO
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 text-base lg:text-xl">
+                Voir le projet{" "}
+                <span className="text-primary">
+                  <Arrow />
+                </span>
+              </span>
             </div>
           </div>
-        )}
-      </div>
+        </a>
 
-      {/* Project information */}
-      <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
-        <div>
-          <div className="flex items-center justify-between gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
-              Projet {String(projectIndex + 1).padStart(2, "0")}
-            </p>
-
-            {project.link && (
-              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-400">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-40" />
-                  <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                En ligne
-              </span>
-            )}
-          </div>
-
-          <h3 className="mt-5 font-serif text-3xl font-semibold leading-tight text-zinc-50 sm:text-4xl">
-            {project.name}
-          </h3>
-
-          <p className="mt-4 text-sm leading-7 text-zinc-400">{project.desc}</p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <ul className="mt-7 space-y-3 border-t border-white/10 pt-6">
-            {project.bullets.map((bullet) => (
-              <li
-                key={bullet}
-                className="flex gap-3 text-sm leading-7 text-zinc-400"
-              >
-                <CheckIcon />
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
+        <p className={"mt-14 md:mt-20 lg:mt-[90px] " + label}>02 / PROJETS</p>
+        <h2 className="mb-8 mt-3 font-sans text-[clamp(2.25rem,5.1vw,4.56rem)] font-bold leading-[1.08] tracking-[-0.055em] md:mb-[52px]">
+          Autres réalisations<span className="text-primary">.</span>
+        </h2>
+        <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:gap-y-[52px]">
+          {projects.map((project) => {
+            const url = links[project.id];
+            const action = url
+              ? { href: url, target: "_blank", rel: "noopener noreferrer" }
+              : {
+                  type: "button",
+                  "aria-haspopup": "dialog",
+                  onClick: () => {
+                    setSelected(project);
+                    dialog.current.showModal();
+                  },
+                };
+            const Trigger = url ? "a" : "button";
+            return (
+              <article key={project.id} className="group relative min-w-0">
+                <Screenshot file={project.image} />
+                <h3 className={"mb-1 mt-4 lg:mt-[21px] " + title}>
+                  <Trigger
+                    {...action}
+                    className={
+                      "flex w-full items-center justify-between gap-3 text-left after:absolute after:inset-0 " +
+                      outline
+                    }
+                  >
+                    {project.title}
+                    <Arrow />
+                  </Trigger>
+                </h3>
+                <p className={body}>{project.summary}</p>
+                <Stack project={project} />
+              </article>
+            );
+          })}
         </div>
-
-        {project.link && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => trackProjectClick(project, "project_link")}
-            className="group/link mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-zinc-100 transition hover:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
-          >
-            Voir le projet
-            <ArrowRightIcon />
-          </a>
-        )}
       </div>
-    </article>
-  );
-}
 
-function CarouselButton({ direction, onClick, label }) {
-  const isPrevious = direction === "previous";
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-zinc-950/65 text-zinc-100 backdrop-blur transition hover:scale-105 hover:border-indigo-400/40 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 20 20"
-        fill="none"
-        className="h-5 w-5"
+      <dialog
+        ref={dialog}
+        aria-labelledby={heading}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current.close();
+        }}
+        onClose={() => setSelected(null)}
+        className="fixed inset-0 m-auto max-h-[90dvh] w-[92vw] max-w-3xl overflow-y-auto rounded-xl border border-white/15 bg-[#111113] p-0 text-content backdrop:bg-black/80"
       >
-        <path
-          d={isPrevious ? "m12 5-5 5 5 5" : "m8 5 5 5-5 5"}
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </button>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      className="mt-1.5 h-4 w-4 shrink-0 text-indigo-400"
-    >
-      <path
-        d="m5 10 3 3 7-7"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      className="h-4 w-4 transition-transform group-hover/link:translate-x-1"
-    >
-      <path
-        d="M4 10h12m-5-5 5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CodeIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-      <path
-        d="m8 9-3 3 3 3m8-6 3 3-3 3m-2-9-4 12"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+        <div className="relative">
+          <button
+            type="button"
+            aria-label="Fermer"
+            onClick={() => dialog.current.close()}
+            className={
+              "absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-black/80 text-2xl hover:text-primary " +
+              outline
+            }
+          >
+            ×
+          </button>
+          {selected && (
+            <>
+              <img
+                src={imageRoot + selected.image}
+                alt={`Aperçu de ${selected.title}`}
+                className="aspect-video w-full bg-black object-contain"
+              />
+              <div className="p-6">
+                <h3 id={heading} className={title}>
+                  {selected.title}
+                </h3>
+                <p className={"mt-3 " + body}>{selected.details}</p>
+                <Stack project={selected} />
+              </div>
+            </>
+          )}
+        </div>
+      </dialog>
+    </section>
   );
 }

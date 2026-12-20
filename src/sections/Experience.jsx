@@ -1,169 +1,104 @@
 import React from "react";
-import { experience } from "../data.js";
+
+const responsibilities = [
+  {
+    title: "Produit & expérience utilisateur",
+    description:
+      "Migration de WordPress vers React et création du parcours de réservation sur FIXI.MA, Fixi+ et Fixi Pro.",
+  },
+  {
+    title: "Back-end & mobile APIs",
+    description:
+      "Développement des API mobiles, du CRM multi-garages et des rappels de rendez-vous avec Firebase.",
+  },
+  {
+    title: "Infrastructure & analytics",
+    description:
+      "Administration des VPS de développement et de production. Suivi des réservations avec Google Tag Manager et GA4.",
+  },
+];
+
+const highlights = [
+  { value: "2 VPS", label: "administrés au quotidien" },
+  { value: "3 plateformes", label: "reliées autour du parcours FIXI" },
+  { value: "2024 – présent", label: "expérience produit en freelance" },
+];
 
 export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative border-b border-white/5 py-16 md:py-24"
+      aria-labelledby="experience-title"
+      lang="fr"
+      className="bg-background font-sans tracking-[-0.03em] text-content"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/3 h-72 w-72 rounded-full bg-indigo-500/5 blur-[100px]"
-      />
-
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-        {/* Section introduction */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-indigo-400">
-            Expérience principale
-          </p>
-
-          <h2 className="mt-4 font-serif text-4xl leading-tight text-zinc-50 md:text-5xl">
-            Une expérience produit complète autour de{" "}
-            <span className="text-indigo-400">FIXI.MA</span>
-          </h2>
-
-          <p className="mt-5 max-w-xl text-base leading-8 text-zinc-400">
-            {experience.intro}
-          </p>
-
-          <a
-            href="#projects"
-            className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-zinc-200 transition hover:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
-          >
-            Découvrir mes projets
-            <ArrowRightIcon />
-          </a>
-        </div>
-
-        {/* Experience details */}
-        <div className="overflow-hidden rounded-[28px] border border-white/10 bg-zinc-900/60 p-6 shadow-2xl shadow-black/10 sm:p-8">
-          {/* Experience heading */}
-          <div className="border-b border-white/10 pb-7">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-indigo-400">
-                  {experience.company}
-                </p>
-
-                <h3 className="mt-3 font-serif text-3xl leading-tight text-zinc-50 sm:text-4xl">
-                  {experience.role}
-                </h3>
-
-                <p className="mt-2 text-sm font-medium text-zinc-500">
-                  {experience.type}
+      <div className="mx-auto max-w-wide px-5 sm:px-8 lg:px-[4.58%] 2xl:px-[66px]">
+        <div className="border-y border-[#383839] py-14 md:py-16 lg:py-[min(6vw,86px)]">
+          <div className="grid gap-10 md:grid-cols-[44%_minmax(0,1fr)] md:gap-[min(3.82vw,55px)]">
+            <div>
+              <p className="font-mono text-xs tracking-[0.06em] text-primary sm:text-sm lg:text-[min(1.25vw,18px)]">
+                03 / EXPÉRIENCE
+              </p>
+              <h2
+                id="experience-title"
+                className="mb-7 mt-3 font-sans text-[clamp(2.4rem,10.8vw,4rem)] font-bold leading-[1.08] tracking-[-0.055em] md:mb-[min(3.06vw,44px)] md:mt-[14px] md:text-[min(5.1vw,73px)]"
+              >
+                Chez FIXI.MA<span className="text-primary">.</span>
+              </h2>
+              <h3 className="font-sans text-[clamp(1.35rem,2.25vw,2rem)] font-bold leading-tight tracking-[-0.044em]">
+                Développeur Full-Stack
+              </h3>
+              <div className="mt-2 text-base leading-[1.55] text-[#aaa9ab] lg:text-[min(1.4vw,20px)]">
+                <p>Freelance · 2024 – Présent</p>
+                <p className="mt-5 lg:mt-8">
+                  Participation directe au produit, aux API, à l’infrastructure
+                  et à l’amélioration continue de l’expérience client sur le web
+                  et sur mobile.
                 </p>
               </div>
-
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/10 px-4 py-2 text-xs font-semibold text-indigo-300">
-                <CalendarIcon />
-                {experience.when}
-              </span>
             </div>
-          </div>
 
-          {/* Responsibilities */}
-          <div>
-            {experience.pillars.map((pillar, index) => {
-              const isLast = index === experience.pillars.length - 1;
-
-              return (
-                <article
-                  key={pillar.title}
-                  className={`group relative grid gap-4 py-7 sm:grid-cols-[52px_1fr] ${
-                    !isLast ? "border-b border-white/10" : ""
-                  }`}
+            <ol>
+              {responsibilities.map(({ title, description }, index) => (
+                <li
+                  key={title}
+                  className="border-b border-[#333] py-5 first:pt-0 lg:py-6"
                 >
-                  <div className="relative">
-                    <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-400/20 bg-indigo-400/10 font-serif text-base font-semibold text-indigo-300 transition duration-200 group-hover:border-indigo-400 group-hover:bg-indigo-500 group-hover:text-white">
+                  <h3 className="flex items-baseline gap-3 font-sans text-[clamp(1.125rem,1.75vw,1.5625rem)] font-bold leading-tight tracking-[-0.045em] lg:gap-5">
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 tabular-nums text-primary"
+                    >
                       {String(index + 1).padStart(2, "0")}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="font-serif text-2xl font-semibold text-zinc-100 transition group-hover:text-indigo-300">
-                      {pillar.title}
-                    </h4>
-
-                    <ul className="mt-4 space-y-3">
-                      {pillar.points.map((point) => (
-                        <li
-                          key={point}
-                          className="flex gap-3 text-sm leading-7 text-zinc-400"
-                        >
-                          <CheckIcon />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
+                    </span>
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-base leading-[1.55] text-[#aaa9ab] lg:text-[clamp(1rem,1.32vw,1.1875rem)]">
+                    {description}
+                  </p>
+                </li>
+              ))}
+            </ol>
           </div>
+
+          <dl className="mt-10 grid gap-6 border-t border-[#383839] pt-8 sm:flex sm:items-start sm:justify-between lg:mt-[min(4.6vw,66px)] lg:pt-[min(2.92vw,42px)]">
+            {highlights.map(({ value, label }) => (
+              <div
+                key={value}
+                className="flex flex-col-reverse gap-1.5 lg:gap-2"
+              >
+                <dt className="text-base leading-[1.55] text-[#aaa9ab] sm:text-sm md:text-base xl:text-lg">
+                  {label}
+                </dt>
+                <dd className="text-3xl font-bold leading-tight tracking-[-0.035em] sm:text-[min(3vw,43px)]">
+                  {value}
+                  <span className="text-primary">.</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      className="mt-1.5 h-4 w-4 shrink-0 text-indigo-400"
-    >
-      <path
-        d="m5 10 3 3 7-7"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CalendarIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-      <rect
-        x="3"
-        y="4.5"
-        width="14"
-        height="12"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M6.5 3v3M13.5 3v3M3 8h14"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      fill="none"
-      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-    >
-      <path
-        d="M4 10h12m-5-5 5 5-5 5"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

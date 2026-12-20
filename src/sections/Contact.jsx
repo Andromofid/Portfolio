@@ -1,309 +1,100 @@
 import React from "react";
-import { profile } from "../data.js";
 
-export default function Contact() {
+const defaultCV = import.meta.env.BASE_URL + "Youssef-El-Mofid-CV-FR-ATS.pdf";
+const email = "ymofid18@gmail.com";
+const profiles = [
+  { label: "GitHub", href: "https://github.com/Andromofid" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/el-mofid-youssef" },
+];
+
+const linkStyle =
+  "group inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+
+function Arrow({ down = false }) {
   return (
-    <section id="contact" className="relative py-16 md:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[130px]"
-      />
+    <svg
+      aria-hidden="true"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      className={
+        down
+          ? "motion-safe:transition-transform motion-safe:group-hover:translate-y-1"
+          : "motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+      }
+    >
+      <path d={down ? "M12 3v18m-7-7 7 7 7-7" : "M5 19 19 5M5 5h14v14"} />
+    </svg>
+  );
+}
 
-      <div className="relative mx-auto max-w-6xl px-4">
-        <div className="overflow-hidden rounded-[28px] border border-white/10 bg-zinc-900/60 shadow-2xl shadow-black/20">
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            {/* Contact information */}
-            <div className="relative overflow-hidden border-b border-white/10 bg-zinc-900 px-6 py-9 md:px-9 md:py-12 lg:border-b-0 lg:border-r">
-              <div
-                aria-hidden="true"
-                className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-indigo-500/15 blur-[90px]"
-              />
+export default function Contact({ cvUrl = defaultCV }) {
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      lang="fr"
+      className="border-t border-[#383839] bg-background font-sans text-content"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse at 85% 120%, #822400, transparent 48%)",
+      }}
+    >
+      <div className="mx-auto max-w-wide px-5 py-14 sm:px-8 md:py-16 lg:px-[4.58%] lg:py-[min(5.91vw,85px)] 2xl:px-[66px]">
+        <p className="font-mono text-xs tracking-[0.06em] text-primary sm:text-sm lg:text-[min(1.25vw,18px)]">
+          06 / CONTACT
+        </p>
 
-              <div className="relative">
-                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-indigo-400">
-                  Contact
-                </p>
+        <h2
+          id="contact-title"
+          className="mb-6 mt-3 font-sans text-[clamp(2.75rem,13vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.072em] sm:text-[min(8vw,97px)] sm:leading-[1.08] md:mb-[min(3.06vw,44px)] md:mt-[14px]"
+        >
+          Travaillons ensemble<span className="text-primary">.</span>
+        </h2>
 
-                <h2 className="mt-4 max-w-lg font-serif text-4xl leading-tight text-zinc-50 md:text-5xl">
-                  Construisons quelque chose{" "}
-                  <span className="text-indigo-400">d’utile ensemble.</span>
-                </h2>
+        <p className="text-base leading-[1.55] tracking-[-0.03em] text-[#aaa9ab] sm:text-lg xl:text-xl">
+          Disponible pour une mission freelance ou un poste junior full-stack
+        </p>
 
-                <p className="mt-5 max-w-md text-sm leading-7 text-zinc-400">
-                  Une mission, une opportunité ou un projet en tête ?
-                  Envoyez-moi votre brief. Je réponds rapidement par email ou
-                  LinkedIn.
-                </p>
-
-                <dl className="mt-9 space-y-5">
-                  <ContactInformation
-                    icon={<EmailIcon />}
-                    label="Email"
-                    value={profile.email}
-                    href={`mailto:${profile.email}`}
-                  />
-
-                  <ContactInformation
-                    icon={<PhoneIcon />}
-                    label="Téléphone"
-                    value={profile.phone}
-                    href={`tel:${profile.phone}`}
-                  />
-
-                  <ContactInformation
-                    icon={<LocationIcon />}
-                    label="Localisation"
-                    value={profile.location}
-                  />
-                </dl>
-
-                <div className="mt-9 flex flex-wrap gap-3">
-                  <SocialLink href={profile.linkedin}>LinkedIn</SocialLink>
-                  <SocialLink href={profile.github}>GitHub</SocialLink>
-
-                  <a
-                    href={profile.cvUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
-                  >
-                    CV PDF
-                    <DownloadIcon />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact form */}
-            <form
-              className="grid gap-5 bg-zinc-950/30 px-6 py-9 md:grid-cols-2 md:px-9 md:py-12"
-              action="https://formsubmit.co/ymofid18@gmail.com"
-              method="POST"
+        <div className="mt-8 flex flex-col gap-4 text-lg tracking-[-0.025em] sm:gap-6 md:mt-11 lg:flex-row lg:items-center lg:justify-between lg:text-[min(1.74vw,25px)]">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-7 xl:gap-[35px]">
+            <a
+              href={`mailto:${email}`}
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-3 py-4 text-base font-bold tracking-normal text-black transition-colors hover:bg-primary-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:w-auto sm:px-6 sm:text-lg lg:px-[min(2.1vw,30px)] lg:py-5 lg:text-[clamp(1rem,1.46vw,21px)]"
             >
-              <input type="hidden" name="_captcha" value="false" />
-              <input
-                type="hidden"
-                name="_subject"
-                value="Nouveau message depuis le portfolio"
-              />
-              <input type="hidden" name="_template" value="box" />
+              {email} <Arrow />
+            </a>
+            <a href="tel:+212777527159" className={linkStyle}>
+              +212 7 77 52 71 59
+            </a>
+          </div>
 
-              {/* Honeypot */}
-              <input
-                type="text"
-                name="_honey"
-                tabIndex="-1"
-                autoComplete="off"
-                className="hidden"
-              />
-
-              <FormField
-                id="contact-name"
-                label="Nom"
-                name="name"
-                type="text"
-                placeholder="Votre nom"
-                autoComplete="name"
-              />
-
-              <FormField
-                id="contact-email"
-                label="Email"
-                name="email"
-                type="email"
-                placeholder="vous@example.com"
-                autoComplete="email"
-              />
-
-              <div className="md:col-span-2">
-                <FormField
-                  id="contact-subject"
-                  label="Sujet"
-                  name="subject"
-                  type="text"
-                  placeholder="Sujet du message"
-                />
-              </div>
-
-              <div className="flex flex-col gap-2 md:col-span-2">
-                <label
-                  htmlFor="contact-message"
-                  className="text-sm font-medium text-zinc-300"
-                >
-                  Message
-                </label>
-
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  rows="6"
-                  placeholder="Décrivez votre besoin..."
-                  className="min-h-40 resize-y rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 hover:border-white/20 focus:border-indigo-400/50 focus:ring-2 focus:ring-indigo-400/15"
-                />
-              </div>
-
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap md:col-span-2">
-                <button
-                  type="submit"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-indigo-500 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 focus:ring-offset-2 focus:ring-offset-zinc-950"
-                >
-                  Envoyer le message
-                  <SendIcon />
-                </button>
-
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-zinc-300 transition hover:border-white/20 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
-                >
-                  Email direct
-                </a>
-              </div>
-
-              <p className="text-xs leading-6 text-zinc-600 md:col-span-2">
-                En envoyant ce formulaire, votre message sera transmis
-                directement à mon adresse email.
-              </p>
-            </form>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 sm:justify-start sm:gap-x-6">
+            {profiles.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkStyle}
+              >
+                {label} <Arrow />
+              </a>
+            ))}
+            <a
+              href={cvUrl}
+              download
+              aria-label="Télécharger mon CV"
+              className={linkStyle}
+            >
+              CV <Arrow down />
+            </a>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function FormField({ id, label, name, type, placeholder, autoComplete }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-zinc-300">
-        {label}
-      </label>
-
-      <input
-        id={id}
-        type={type}
-        name={name}
-        required
-        placeholder={placeholder}
-        autoComplete={autoComplete}
-        className="min-h-12 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-zinc-100 outline-none transition placeholder:text-zinc-600 hover:border-white/20 focus:border-indigo-400/50 focus:ring-2 focus:ring-indigo-400/15"
-      />
-    </div>
-  );
-}
-
-function ContactInformation({ icon, label, value, href }) {
-  const valueElement = href ? (
-    <a
-      href={href}
-      className="break-all text-sm font-medium text-zinc-200 transition hover:text-indigo-400"
-    >
-      {value}
-    </a>
-  ) : (
-    <p className="text-sm font-medium text-zinc-200">{value}</p>
-  );
-
-  return (
-    <div className="flex items-center gap-4">
-      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-indigo-400/20 bg-indigo-400/10 text-indigo-400">
-        {icon}
-      </div>
-
-      <div className="min-w-0">
-        <dt className="mb-1 text-xs font-medium text-zinc-500">{label}</dt>
-        <dd>{valueElement}</dd>
-      </div>
-    </div>
-  );
-}
-
-function SocialLink({ href, children }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-zinc-300 transition hover:border-indigo-400/30 hover:bg-indigo-400/10 hover:text-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-400/40"
-    >
-      {children}
-    </a>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-      <path
-        d="m3 4 14 6-14 6 2-6-2-6Zm2 6h7"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
-      <path
-        d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 16h12"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function EmailIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5">
-      <rect
-        x="3"
-        y="5"
-        width="14"
-        height="10"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="m4 6 6 5 6-5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5">
-      <path
-        d="M6 3 4 5c0 5.5 4.5 10 10 10l2-2-3-3-2 2c-2-.8-3.2-2-4-4l2-2-3-3Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function LocationIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5">
-      <path
-        d="M15 8c0 3.5-5 8-5 8s-5-4.5-5-8a5 5 0 1 1 10 0Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <circle cx="10" cy="8" r="1.5" fill="currentColor" />
-    </svg>
   );
 }
