@@ -1,6 +1,6 @@
 import React from "react";
 
-const defaultCV = import.meta.env.BASE_URL + "Youssef-El-Mofid-CV-FR-ATS.pdf";
+const defaultCV = import.meta.env.BASE_URL + "Youssef-El-Mofid-CV-FR.pdf";
 const email = "ymofid18@gmail.com";
 const profiles = [
   { label: "GitHub", href: "https://github.com/Andromofid" },

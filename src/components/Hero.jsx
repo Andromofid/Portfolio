@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const base = import.meta.env.BASE_URL;
-const defaultCV = base + "Youssef-El-Mofid-CV-FR-ATS.pdf";
+const defaultCV = base + "Youssef-El-Mofid-CV-FR.pdf";
 
 const shortcuts = [
   ["Email", "Envoyer un e-mail", "mailto:ymofid18@gmail.com", 26, 29],
